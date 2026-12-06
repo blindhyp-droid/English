@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>WordNest — Shared English Vocabulary</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">W</span><span>WordNest</span></a>
+      <span class="top-note">A shared English-learning library</span>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="eyebrow">LEARN • SAVE • SHARE</div>
+        <h1>Build your English <span>word power.</span></h1>
+        <p>Add a word once. Everyone can learn from it.</p>
+      </section>
+
+      <section class="panel add-panel">
+        <div class="section-heading">
+          <div><div class="eyebrow">CONTRIBUTE</div><h2>Add a new word</h2></div>
+          <span class="public-pill"><i></i> Public library</span>
+        </div>
+        <form id="word-form">
+          <label for="word-input">Enter English word</label>
+          <div class="input-row">
+            <input id="word-input" type="text" maxlength="60" placeholder="e.g. Ability" required autocomplete="off" />
+            <select id="folder-select" aria-label="Choose folder"></select>
+            <button id="save-word" class="primary-btn" type="submit">Generate &amp; save</button>
+          </div>
+          <div class="helper">AI will create a pronunciation guide, Hinglish meaning and two examples.</div>
+        </form>
+        <div id="status" class="status" role="status"></div>
+      </section>
+
+      <section class="library-section">
+        <div class="section-heading library-heading">
+          <div><div class="eyebrow">COMMUNITY COLLECTION</div><h2>Saved vocabulary</h2></div>
+          <button id="new-folder-btn" class="secondary-btn" type="button">＋ New folder</button>
+        </div>
+        <div class="toolbar">
+          <div id="folder-tabs" class="folder-tabs"></div>
+          <input id="search-input" class="search-input" type="search" placeholder="Search saved words..." />
+        </div>
+        <div id="folder-count" class="folder-count"></div>
+        <div id="words-list" class="words-list">
+          <div class="empty-state">Loading shared words…</div>
+        </div>
+      </section>
+      <footer>WordNest · Shared learning for everyone</footer>
+    </main>
+
+    <dialog id="folder-dialog">
+      <form id="folder-form" method="dialog">
+        <div class="dialog-heading"><h3>Create a folder</h3><button class="close-btn" value="cancel" aria-label="Close">×</button></div>
+        <label for="folder-name">Folder name</label>
+        <input id="folder-name" maxlength="35" placeholder="e.g. Daily Words" required />
+        <p class="helper">Each folder can contain up to 100 words.</p>
+        <button class="primary-btn full-btn" type="submit">Create folder</button>
+      </form>
+    </dialog>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
